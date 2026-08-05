@@ -2,8 +2,6 @@
 
 A complete SaaS analytics dashboard built in Power BI for a fictional company, **Cloudly**. It tracks the four pillars every SaaS business lives or dies by: revenue, retention, engagement, and cohort behavior — modeled on a realistic, self-generated dataset rather than a pre-cleaned Kaggle sample.
 
-![Executive Overview](screenshots/executive_overview.jpg)
-
 ## What it tracks
 
 | Pillar | Question it answers |
@@ -29,8 +27,6 @@ This is a **star schema**: two fact tables (subscriptions, events) surrounded by
 
 ## 2. Data Model (Relationships)
 
-![Data Model](screenshots/data_model.jng)
-
 | From | To | Type |
 |---|---|---|
 | `fact_subscriptions[UserID]` | `dim_users[UserID]` | Many-to-one |
@@ -53,6 +49,7 @@ This structure keeps calculations accurate when slicing by time, plan, or user a
 ## 4. Report Pages
 
 **Page 1 — Executive Overview**
+![Executive Overview](screenshots/executive_overview.jpg)
 KPIs (Total MRR, Active Subs, Churn Rate, MRR Growth %) · MRR trend line chart · New Customers by Acquisition Channel
 
 **Page 2 — Revenue Breakdown**
@@ -90,8 +87,7 @@ saas-analytics-dashboard/
 │   ├── executive_overview.jng
 │   ├── revenue_breakdown.jng
 │   ├── engagement.jng
-│   ├── cohort_retention.jng
-│   └── data_model.jng
+│   └── cohort_retention.jng
 └── README.md
 ```
 
