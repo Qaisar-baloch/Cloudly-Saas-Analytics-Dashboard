@@ -2,7 +2,7 @@
 
 A complete SaaS analytics dashboard built in Power BI for a fictional company, **Cloudly**. It tracks the four pillars every SaaS business lives or dies by: revenue, retention, engagement, and cohort behavior — modeled on a realistic, self-generated dataset rather than a pre-cleaned Kaggle sample.
 
-![Executive Overview](screenshots/executive_overview.png)
+![Executive Overview](screenshots/executive_overview.jpg)
 
 ## What it tracks
 
@@ -29,7 +29,7 @@ This is a **star schema**: two fact tables (subscriptions, events) surrounded by
 
 ## 2. Data Model (Relationships)
 
-![Data Model](screenshots/data_model.png)
+![Data Model](screenshots/data_model.jng)
 
 | From | To | Type |
 |---|---|---|
@@ -56,15 +56,15 @@ This structure keeps calculations accurate when slicing by time, plan, or user a
 KPIs (Total MRR, Active Subs, Churn Rate, MRR Growth %) · MRR trend line chart · New Customers by Acquisition Channel
 
 **Page 2 — Revenue Breakdown**
-![Revenue Breakdown](screenshots/revenue_breakdown.png)
+![Revenue Breakdown](screenshots/revenue_breakdown.jng)
 Stacked column: MRR by Plan Name over time · Table: Churn Rate by Plan Name
 
 **Page 3 — Engagement**
-![Engagement](screenshots/engagement.png)
+![Engagement](screenshots/engagement.jng)
 DAU vs. MAU line chart · Stickiness Ratio card · Event Type distribution
 
 **Page 4 — Cohort Retention**
-![Cohort Retention](screenshots/cohort_retention.png)
+![Cohort Retention](screenshots/cohort_retention.jng)
 Matrix: signup month × months active, showing % retained
 
 ## 5. Insights
@@ -87,11 +87,11 @@ saas-analytics-dashboard/
 ├── generate_saas_data.py       # Python script that generates the synthetic dataset
 ├── SaaS_Dashboard.pbix         # The Power BI report
 ├── screenshots/
-│   ├── executive_overview.png
-│   ├── revenue_breakdown.png
-│   ├── engagement.png
-│   ├── cohort_retention.png
-│   └── data_model.png
+│   ├── executive_overview.jng
+│   ├── revenue_breakdown.jng
+│   ├── engagement.jng
+│   ├── cohort_retention.jng
+│   └── data_model.jng
 └── README.md
 ```
 
