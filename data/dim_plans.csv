@@ -1,0 +1,5 @@
+PlanID,PlanName,MonthlyPrice,Tier
+1,Free,0,Free
+2,Starter,15,Paid
+3,Pro,49,Paid
+4,Enterprise,199,Paid
