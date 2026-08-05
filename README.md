@@ -1,91 +1,91 @@
-Cloudly — SaaS Product Analytics Dashboard
-Overview
-This project demonstrates a complete SaaS analytics dashboard built in Power BI for a fictional company called Cloudly.
-It tracks the four pillars every SaaS business cares about:
+# Cloudly — SaaS Product Analytics Dashboard
 
-💰 Revenue (MRR) — Monthly Recurring Revenue trends and growth
+A complete SaaS analytics dashboard built in Power BI for a fictional company, **Cloudly**. It tracks the four pillars every SaaS business lives or dies by: revenue, retention, engagement, and cohort behavior — modeled on a realistic, self-generated dataset rather than a pre-cleaned Kaggle sample.
 
-🔁 Retention (Churn) — Customer turnover and plan-level risk
+![Executive Overview](screenshots/executive_overview.png)
 
-📈 Engagement (DAU/MAU) — Product usage and stickiness
+## What it tracks
 
-👥 Cohort Behavior — Long-term retention by signup month
+| Pillar | Question it answers |
+|---|---|
+| 💰 **Revenue (MRR)** | Is Monthly Recurring Revenue growing, and where is it coming from? |
+| 🔁 **Retention (Churn)** | Which customers and plans are at risk of leaving? |
+| 📈 **Engagement (DAU/MAU)** | Are users actually sticking around and using the product? |
+| 👥 **Cohort Behavior** | How does retention decay over time for each signup cohort? |
 
-The dataset was generated in Python, modeled in Power BI, and analyzed using DAX to simulate real SaaS dynamics.
-1. Dataset — Tables and Purpose
-2. | File | Grain (1 row = …) | Purpose |
-| --- | --- | --- |
-| ``dim_date.csv`` | 1 calendar day | Powers all time intelligence (MTD, YoY, trends) |
-| ``dim_users.csv`` | 1 customer | Country, acquisition channel, signup date |
-| ``dim_plans.csv`` | 1 pricing tier | Free / Starter / Pro / Enterprise + price |
-| ``fact_subscriptions.csv`` | 1 subscription period | Tracks starts, upgrades, downgrades, churns — enables MRR & churn |
-| ``fact_events.csv`` | 1 product usage event | Logins, feature usage, exports, support tickets — powers DAU/MAU |
-This is a star schema: two fact tables (subscriptions, events) surrounded by dimension tables (date, users, plans).
-2. Data Model (Relationships)
-3. | From | To | Type |
-| --- | --- | --- |
-| ``fact_subscriptions[UserID]`` → ``dim_users[UserID]`` | Many-to-one |
-| ``fact_subscriptions[PlanID]`` → ``dim_plans[PlanID]`` | Many-to-one |
-| ``fact_subscriptions[StartDate]`` → ``dim_date[Date]`` | Many-to-one |
-| ``fact_events[UserID]`` → ``dim_users[UserID]`` | Many-to-one |
-| ``fact_events[EventDate]`` → ``dim_date[Date]`` | Many-to-one |
-This structure ensures accurate calculations when slicing by time, plan, or user attributes.
-3. Key DAX Measures
-Current MRR (Point in Time) → sums active subscriptions for the selected date
+The dataset was **generated in Python** (`generate_saas_data.py`), modeled in Power BI using a proper star schema, and analyzed with DAX to simulate realistic SaaS dynamics — including upgrades, downgrades, churn, and usage events.
 
-Active Subscriptions → counts subscriptions where date falls between StartDate and EndDate
+## 1. Dataset — Tables & Purpose
 
-Churn Rate → % of customers who canceled in the selected period
+| File | Grain (1 row = …) | Purpose |
+|---|---|---|
+| `dim_date.csv` | 1 calendar day | Powers all time intelligence (MTD, YoY, trends) |
+| `dim_users.csv` | 1 customer | Country, acquisition channel, signup date |
+| `dim_plans.csv` | 1 pricing tier | Free / Starter / Pro / Enterprise + price |
+| `fact_subscriptions.csv` | 1 subscription period | Tracks starts, upgrades, downgrades, churns — enables MRR & churn |
+| `fact_events.csv` | 1 product usage event | Logins, feature usage, exports, support tickets — powers DAU/MAU |
 
-DAU / MAU / Stickiness Ratio → engagement health metrics
+This is a **star schema**: two fact tables (subscriptions, events) surrounded by dimension tables (date, users, plans).
 
-MRR Growth % → compares current vs. prior month revenue
+## 2. Data Model (Relationships)
 
-Cohort Retention % → advanced DAX stripping/rebuilding filter context
-4. Report Pages
-Page 1 — Executive Overview
+![Data Model](screenshots/data_model.png)
 
-KPIs: Total MRR, Active Subs, Churn Rate, MRR Growth %
+| From | To | Type |
+|---|---|---|
+| `fact_subscriptions[UserID]` | `dim_users[UserID]` | Many-to-one |
+| `fact_subscriptions[PlanID]` | `dim_plans[PlanID]` | Many-to-one |
+| `fact_subscriptions[StartDate]` | `dim_date[Date]` | Many-to-one |
+| `fact_events[UserID]` | `dim_users[UserID]` | Many-to-one |
+| `fact_events[EventDate]` | `dim_date[Date]` | Many-to-one |
 
-Line chart: MRR trend over time
+This structure keeps calculations accurate when slicing by time, plan, or user attributes.
 
-Bar chart: New Customers by Acquisition Channel
+## 3. Key DAX Measures
 
-Page 2 — Revenue Breakdown
+- **`Current MRR`** — point-in-time sum of active subscriptions for the selected date
+- **`Active Subscriptions`** — counts subscriptions where the date falls between `StartDate` and `EndDate`
+- **`Churn Rate`** — % of customers who canceled in the selected period
+- **`DAU` / `MAU` / `Stickiness Ratio`** — engagement health metrics
+- **`MRR Growth %`** — compares current vs. prior month revenue
+- **`Cohort Retention %`** — advanced DAX using filter-context stripping/rebuilding to track retention by signup cohort
 
-Stacked column: MRR by PlanName over time
+## 4. Report Pages
 
-Table: Churn Rate by PlanName
+**Page 1 — Executive Overview**
+KPIs (Total MRR, Active Subs, Churn Rate, MRR Growth %) · MRR trend line chart · New Customers by Acquisition Channel
 
-Page 3 — Engagement
+**Page 2 — Revenue Breakdown**
+![Revenue Breakdown](screenshots/revenue_breakdown.png)
+Stacked column: MRR by Plan Name over time · Table: Churn Rate by Plan Name
 
-Line chart: DAU vs. MAU
+**Page 3 — Engagement**
+![Engagement](screenshots/engagement.png)
+DAU vs. MAU line chart · Stickiness Ratio card · Event Type distribution
 
-Card: Stickiness Ratio
+**Page 4 — Cohort Retention**
+![Cohort Retention](screenshots/cohort_retention.png)
+Matrix: signup month × months active, showing % retained
 
-Bar chart: EventType distribution
+## 5. Insights
 
-Page 4 — Cohort Retention
+- MRR grew steadily to **$106K** over 3 years
+- **Enterprise plan had the highest churn (~19%)** — a surprising risk worth flagging, since Enterprise customers are usually assumed to be the "stickiest"
+- **Stickiness Ratio = 13.39%**, below the healthy SaaS benchmark (~20%) — signals an engagement gap worth investigating
+- Cohort heatmap reveals gradual retention decay — typical for subscription models, but the rate of decay highlights where onboarding or engagement efforts would have the most impact
 
-Matrix: signup month vs. months active, showing % retained
-5. Insights
-MRR grew steadily to $106K over 3 years
+## 6. Repository Structure
 
-Enterprise plan had the highest churn (~19%) — a surprising risk
-
-Stickiness Ratio = 13.39%, below the healthy SaaS benchmark (~20%)
-
-Cohort heatmap reveals gradual retention decay — typical for subscription models
-6. Repository Structure
+```
 saas-analytics-dashboard/
 ├── data/
 │   ├── dim_date.csv
 │   ├── dim_users.csv
 │   ├── dim_plans.csv
 │   ├── fact_subscriptions.csv
-│   ├── fact_events.csv
-├── generate_saas_data.py
-├── SaaS_Dashboard.pbix
+│   └── fact_events.csv
+├── generate_saas_data.py       # Python script that generates the synthetic dataset
+├── SaaS_Dashboard.pbix         # The Power BI report
 ├── screenshots/
 │   ├── executive_overview.png
 │   ├── revenue_breakdown.png
@@ -93,14 +93,17 @@ saas-analytics-dashboard/
 │   ├── cohort_retention.png
 │   └── data_model.png
 └── README.md
-7. How to Use
-Clone the repo
+```
 
-Open SaaS_Dashboard.pbix in Power BI Desktop
+## 7. How to Use
 
-Explore each page and filter by date or plan tier
+1. Clone the repo
+2. Open `SaaS_Dashboard.pbix` in **Power BI Desktop**
+3. Explore each page and filter by date or plan tier
+4. (Optional) Run `generate_saas_data.py` to regenerate the dataset with different parameters (customer count, churn rate, time range, etc.)
 
-Author
-Qaisar Khan  
-Data Analyst | Power BI | Python | SaaS Analytics
+## Author
+
+**Qaisar Khan**
+Data Analyst | Power BI · Python · SaaS Analytics
 📍 Karachi, Pakistan
