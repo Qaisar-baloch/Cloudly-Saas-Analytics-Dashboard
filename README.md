@@ -53,15 +53,15 @@ This structure keeps calculations accurate when slicing by time, plan, or user a
 KPIs (Total MRR, Active Subs, Churn Rate, MRR Growth %) · MRR trend line chart · New Customers by Acquisition Channel
 
 **Page 2 — Revenue Breakdown**
-![Revenue Breakdown](screenshots/revenue_breakdown.jng)
+![Revenue Breakdown](screenshots/revenue_breakdown.jpg)
 Stacked column: MRR by Plan Name over time · Table: Churn Rate by Plan Name
 
 **Page 3 — Engagement**
-![Engagement](screenshots/engagement.jng)
+![Engagement](screenshots/engagement.jpg)
 DAU vs. MAU line chart · Stickiness Ratio card · Event Type distribution
 
 **Page 4 — Cohort Retention**
-![Cohort Retention](screenshots/cohort_retention.jng)
+![Cohort Retention](screenshots/cohort_retention.jpg)
 Matrix: signup month × months active, showing % retained
 
 ## 5. Insights
@@ -84,10 +84,10 @@ saas-analytics-dashboard/
 ├── generate_saas_data.py       # Python script that generates the synthetic dataset
 ├── SaaS_Dashboard.pbix         # The Power BI report
 ├── screenshots/
-│   ├── executive_overview.jng
-│   ├── revenue_breakdown.jng
-│   ├── engagement.jng
-│   └── cohort_retention.jng
+│   ├── executive_overview.jpg
+│   ├── revenue_breakdown.jpg
+│   ├── engagement.jpg
+│   └── cohort_retention.jpg
 └── README.md
 ```
 
