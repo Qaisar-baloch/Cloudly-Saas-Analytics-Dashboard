@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudly | Revenue</title><link rel="stylesheet" href="theme.css">
+<header><div><small>Cloudly / Synthetic data</small><h1>Revenue overview</h1></div>
+<button class="primary" id="save">Export CSV ↓</button></header>
+<div class="row"><label>Plan <select id="plan"><option>All plans</option></select></label>
+<label>Period <select id="period"><option value="12">Last 12 months</option><option value="6">Last 6 months</option><option value="36">All 36 months</option></select></label>
+<span id="range"></span></div>
+<section><small id="month"></small><div class="tiles">
+<article>Monthly revenue<strong id="mrr"></strong></article>
+<article>Active accounts<strong id="accounts"></strong></article>
+<article>Revenue / account<strong id="arpu"></strong></article>
+<article>MRR change · MoM<strong id="delta"></strong></article></div></section>
+<section><div class="row"><h2>Monthly trend</h2><select id="metric" aria-label="Chart metric">
+<option value="1">MRR · USD</option><option value="2">Active accounts</option><option value="3">ARPU · USD</option></select></div>
+<canvas aria-label="Trend data in table below"></canvas></section>
+<section><h2>Month-end snapshots</h2><p>Active accounts include free plans. ARPU is monthly recurring revenue divided by active accounts.</p>
+<table><thead><tr><th>Month</th><th>MRR</th><th>Accounts</th><th>ARPU</th></tr></thead><tbody></tbody></table></section>
+<script src="snapshot.js"></script><script src="chart.js"></script><script src="dashboard.js"></script></html>

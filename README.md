@@ -1,5 +1,12 @@
 # Cloudly — SaaS Product Analytics Dashboard
 
+## Explore Cloudly revenue and export filtered snapshots
+
+Open `index.html` locally for a Power BI–independent demo. Filter monthly recurring revenue, active accounts and revenue per account by plan and period, then export CSV. The included snapshot uses the synthetic generator, not the original Power BI measures. Start dates are inclusive, end dates exclusive except at the dataset cutoff. Same-day transitions keep the latest subscription per user. Free accounts count toward the overall denominator. To refresh with pandas and NumPy installed, run `python generate_saas_data.py` then `python build_snapshot.py`. Raw generated files go in `generated/` so existing report data stays untouched.
+
+Regenerated 8,543 subscription records and 36 month-end summaries. `node test-dashboard.cjs` passed plan totals, periods and weighted averages. Browser rendering and CSV downloads still need manual verification.
+
+
 A complete SaaS analytics dashboard built in Power BI for a fictional company, **Cloudly**. It tracks the four pillars every SaaS business lives or dies by: revenue, retention, engagement, and cohort behavior — modeled on a realistic, self-generated dataset rather than a pre-cleaned Kaggle sample.
 
 ## What it tracks

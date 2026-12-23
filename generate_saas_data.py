@@ -22,7 +22,8 @@ from datetime import date, timedelta
 random.seed(42)
 np.random.seed(42)
 
-OUTPUT_DIR = "/mnt/user-data/outputs/saas_dataset"
+from pathlib import Path
+OUTPUT_DIR = Path(__file__).resolve().parent / "generated"
 import os
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -209,3 +210,4 @@ print(f"  dim_users.csv            -> {len(dim_users):,} rows")
 print(f"  dim_plans.csv            -> {len(dim_plans):,} rows")
 print(f"  fact_subscriptions.csv   -> {len(fact_subscriptions):,} rows")
 print(f"  fact_events.csv          -> {len(fact_events):,} rows")
+
